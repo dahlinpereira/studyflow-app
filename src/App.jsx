@@ -1,14 +1,24 @@
+import { Toaster } from 'react-hot-toast';
+import { StudyDeckPage } from './pages/StudyDeckPage'; // <-- Importar a nova página para testes
+import './index.css';
+
 function App() {
   return (
-    <div className="flex justify-center items-center h-screen">
-      <h1 className="text-4xl font-bold text-primary">
-        Olá, StudyFlow!
-      </h1>
-      <p className="ml-4 text-2xl text-secondary">
-        Tailwind está funcionando!
-      </p>
-    </div>
-  )
+    <>
+      <StudyDeckPage />
+      <Toaster
+        position="bottom-right"
+        toastOptions={{
+          style: {
+            border: '1px solid #374151',
+            padding: '16px',
+            color: '#F3F4F6',
+            background: '#1F2937',
+          },
+        }}
+      />
+    </>
+  );
 }
 
-export default App
+export default App;

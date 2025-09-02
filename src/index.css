@@ -1,6 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-body {
-  background-color: #F8F9FA;
+/* Para navegadores baseados em WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px; /* Largura da barra de rolagem */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent; /* Fundo da trilha transparente */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #374151; /* Cor cinza escura para a barra (equivalente a gray-700) */
+  border-radius: 10px; /* Bordas totalmente arredondadas */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #4B5563; /* Cor um pouco mais clara ao passar o mouse (equivalente a gray-600) */
+}
+
+/* Para navegadores Firefox */
+html {
+  scrollbar-width: thin; /* Barra de rolagem fina */
+  scrollbar-color: #374151 transparent; /* Cor da barra e da trilha */
+}
+
+/* Estilo para a Linha da Timeline na StudyPlanPage */
+.timeline-item:before {
+  content: "";
+  position: absolute;
+  left: 19.5px; /* Ajustado para um ícone de 40px */
+  top: 44px;
+  bottom: 0;
+  width: 1px;
+  background-color: #374151; /* Equivalente a gray-700 */
+  z-index: 0;
+}
+
+.timeline-item:last-child:before {
+  display: none;
+}
+
+/* Para navegadores Webkit (Chrome, Safari, Edge) */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Para Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
 }
