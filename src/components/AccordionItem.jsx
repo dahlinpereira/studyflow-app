@@ -1,16 +1,28 @@
-import React from 'react';
+// src/components/AccordionItem.jsx
+
+import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
 export function AccordionItem({ title, children }) {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <details className="group border-b border-gray-700 py-4">
-      <summary className="flex items-center justify-between cursor-pointer list-none">
-        <span className="font-semibold text-white group-hover:text-secondary">{title}</span>
-        <ChevronDown size={20} className="text-gray-400 transition-transform duration-300 group-open:rotate-180" />
-      </summary>
-      <div className="text-gray-300 text-sm mt-4 leading-relaxed">
-        {children}
-      </div>
-    </details>
+    <div className="py-4">
+      <header 
+        onClick={() => setIsOpen(!isOpen)} 
+        className="flex items-center justify-between cursor-pointer"
+      >
+        <span className="font-semibold text-white hover:text-secondary transition-colors">{title}</span>
+        <ChevronDown 
+          size={20} 
+          className={`text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} 
+        />
+      </header>
+      {isOpen && (
+        <div className="text-gray-300 text-sm mt-4 leading-relaxed">
+          {children}
+        </div>
+      )}
+    </div>
   );
 }

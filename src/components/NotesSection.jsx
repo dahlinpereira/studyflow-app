@@ -1,3 +1,5 @@
+// src/components/NotesSection.jsx
+
 import React, { useState } from 'react';
 import { Save, Edit3, Trash2, X, Check } from 'lucide-react';
 
@@ -54,7 +56,6 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
           onFocus={() => setIsNotesFocused(true)}
           onBlur={() => setIsNotesFocused(false)}
           onKeyDown={handleKeyDown} 
-
           maxLength={NOTE_MAX_LENGTH}
           className="w-full h-full bg-transparent text-gray-300 placeholder:text-gray-500 focus:ring-0 focus:outline-none resize-none"
         ></textarea>
@@ -62,9 +63,9 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
           <span className={`text-xs text-gray-500 transition-opacity ${isNotesFocused ? 'opacity-100' : 'opacity-0'}`}>
             {currentNote.length} / {NOTE_MAX_LENGTH}
           </span>
-          <button onClick={handleSaveClick} className="flex items-center gap-2 text-xs font-bold text-gray-400 hover:text-white transition-colors">
-            <Save size={14} />
-            Salvar Anotação
+          {/* ALTERAÇÃO: Botão de salvar agora é apenas o ícone, maior */}
+          <button onClick={handleSaveClick} className="text-gray-400 hover:text-white transition-colors" title="Salvar Anotação (Enter)">
+            <Save size={18} />
           </button>
         </div>
       </div>
@@ -77,7 +78,7 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
                 <textarea
                   value={editNoteText}
                   onChange={(e) => setEditNoteText(e.target.value)}
-                  onKeyDown={handleEditKeyDown} // Adicionado também na edição
+                  onKeyDown={handleEditKeyDown}
                   maxLength={NOTE_MAX_LENGTH}
                   autoFocus
                   className="w-full bg-gray-900 rounded-md p-2 text-sm text-gray-200 resize-none focus:ring-1 focus:ring-secondary"
