@@ -1,20 +1,26 @@
-import { Search, Bell } from 'lucide-react';
+import { Search, Bell, LogOut } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext'; // Importa o hook de autenticação
 
 export function Header({ title, subtitle }) {
-  // Dados de exemplo para o usuário e gamificação
-  const userName = "Usuário";
+  // Acessa os dados do usuário e a função de logout do contexto
+  const { user, logout } = useAuth();
+
+  // Dados de gamificação (permanecem como exemplo por enquanto)
   const userLevel = 5;
   const currentUserXP = 150;
   const nextLevelXP = 200;
   const xpToNextLevel = nextLevelXP - currentUserXP;
 
+  // Usa o nome do usuário do contexto, ou um fallback caso não exista
+  const userName = user ? user.name : "Usuário";
+
   return (
-    <header className="flex items-center justify-between mb-8">
+    <header className="flex flex-col md:flex-row md:items-center md:justify-between mb-8 gap-4">
       <div>
         <h2 className="text-3xl font-bold text-white">{title}</h2>
         <p className="text-lg text-gray-400">{subtitle}</p>
       </div>
-      <div className="flex items-center gap-6">
+      <div className="flex items-center gap-4 md:gap-6">
         <button className="text-gray-400 hover:text-white transition-colors">
           <Search size={22} />
         </button>
@@ -27,7 +33,7 @@ export function Header({ title, subtitle }) {
         </button>
         <div className="flex items-center gap-3">
           <img
-            src={`https://ui-avatars.com/api/?name=${userName}&background=2A4D8E&color=fff&bold=true`}
+            src={`https://ui-avatars.com/api/?name=${userName.replace(/\s/g, '+')}&background=2A4D8E&color=fff&bold=true`}
             alt="Avatar do usuário"
             className="w-12 h-12 rounded-full border-2 border-gray-700"
           />
@@ -41,6 +47,14 @@ export function Header({ title, subtitle }) {
             <p className="text-xs text-gray-400 mt-1">{xpToNextLevel} XP para o próximo nível</p>
           </div>
         </div>
+        {/* Botão de Logout */}
+        <button 
+            onClick={logout}
+            className="p-2 text-gray-400 hover:text-white hover:bg-gray-700 rounded-full transition-colors"
+            title="Sair"
+        >
+            <LogOut size={22} />
+        </button>
       </div>
     </header>
   );

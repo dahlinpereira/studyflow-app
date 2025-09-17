@@ -1,6 +1,6 @@
 // src/components/NotesSection.jsx
 
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Save, Edit3, Trash2, X, Check } from 'lucide-react';
 
 const NOTE_MAX_LENGTH = 300;
@@ -10,6 +10,7 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
   const [isNotesFocused, setIsNotesFocused] = useState(false);
   const [editingNoteId, setEditingNoteId] = useState(null);
   const [editNoteText, setEditNoteText] = useState('');
+  const editTextareaRef = useRef(null);
 
   const handleSaveClick = () => {
     onSaveNote(currentNote);
@@ -45,6 +46,15 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
     }
   };
 
+  useEffect(() => {
+    if (editingNoteId && editTextareaRef.current) {
+      // Posiciona o cursor no final do texto ao iniciar a edição
+      editTextareaRef.current.selectionStart = editTextareaRef.current.value.length;
+      editTextareaRef.current.selectionEnd = editTextareaRef.current.value.length;
+      editTextareaRef.current.focus();
+    }
+  }, [editingNoteId]);
+
   return (
     <div className="flex flex-col gap-4 w-full max-w-sm">
       <div className="bg-gray-800/50 rounded-2xl p-6 shadow-lg w-full min-h-40 flex flex-col">
@@ -76,6 +86,7 @@ export function NotesSection({ savedNotes, onSaveNote, onDeleteNote, onEditNote 
             {editingNoteId === note.id ? (
               <div className="space-y-2">
                 <textarea
+                  ref={editTextareaRef}
                   value={editNoteText}
                   onChange={(e) => setEditNoteText(e.target.value)}
                   onKeyDown={handleEditKeyDown}

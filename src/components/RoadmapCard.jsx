@@ -1,6 +1,7 @@
 import React from 'react';
+import { Link } from 'react-router-dom'; // Importa o Link
 import { iconMap } from './sharedConstants.jsx';
-import { Cloud, Layers3, Smartphone, TestTube2, ShieldCheck, Palette, GanttChartSquare, Network, Code, Server, Database, GitMerge, Wrench } from 'lucide-react';
+import { Code, Server, Database, Cloud, Layers3, Smartphone, TestTube2, ShieldCheck, Palette, GanttChartSquare, Network, Wrench } from 'lucide-react';
 
 const tagIconMap = {
     'Front-end': <Code size={14} className="text-gray-400" />,
@@ -38,21 +39,34 @@ const Tag = ({ text, type }) => {
     );
 };
   
-export function RoadmapCard({ title, description, iconName, tags = [] }) {
-    return (
-      <a href="#" className="group flex flex-col gap-4 rounded-xl border border-gray-700 p-5 transition-all duration-300 hover:border-secondary hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-1 bg-gray-800/30 h-full">
-        <div className="flex items-center gap-4">
-          <div className="bg-gray-700 rounded-lg p-3">
-            {iconMap[iconName] || iconMap['default']}
-          </div>
-          <h3 className="flex-1 text-lg font-bold text-white">{title}</h3>
-        </div>
-        <p className="text-sm text-gray-400 flex-grow">{description}</p>
-        <div className="flex flex-wrap gap-2 mt-auto pt-2">
-          {tags.map((tag, index) => (
-            <Tag key={index} text={tag.text} type={tag.type} />
-          ))}
-        </div>
-      </a>
+export function RoadmapCard({ id, title, description, iconName, tags = [] }) {
+    const cardContent = (
+        <>
+            <div className="flex items-center gap-4">
+                <div className="bg-gray-700 rounded-lg p-3">
+                    {iconMap[iconName] || iconMap['default']}
+                </div>
+                <h3 className="flex-1 text-lg font-bold text-white">{title}</h3>
+            </div>
+            <p className="text-sm text-gray-400 flex-grow">{description}</p>
+            <div className="flex flex-wrap gap-2 mt-auto pt-2">
+                {tags.map((tag, index) => (
+                    <Tag key={index} text={tag.text} type={tag.type} />
+                ))}
+            </div>
+        </>
+    );
+
+    const cardClasses = "group flex flex-col gap-4 rounded-xl border border-gray-700 p-5 transition-all duration-300 hover:border-secondary hover:shadow-lg hover:shadow-secondary/10 hover:-translate-y-1 bg-gray-800/30 h-full";
+
+    // Se o card tiver um ID, ele se torna um Link. Senão, um div não clicável.
+    return id ? (
+      <Link to={`/preview/${id}`} className={cardClasses}>
+        {cardContent}
+      </Link>
+    ) : (
+      <div className={cardClasses + " opacity-50 cursor-not-allowed"}>
+        {cardContent}
+      </div>
     );
 }

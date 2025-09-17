@@ -3,10 +3,10 @@ import { RoadmapCard } from '../components/RoadmapCard';
 import { CreateCustomRoadmap } from '../components/CreateCustomRoadmap';
 import { Search, ChevronDown } from 'lucide-react';
 
-// Dados com ícones únicos e tags simplificadas
 const roadmapsData = {
   funcoes: [
-    { title: "Front-end", description: "Crie interfaces de usuário interativas e responsivas para a web.", iconName: "code", tags: [{text: 'Front-end', type: 'category'}, {text: 'Iniciante', type: 'level'}] },
+    // ATUALIZAÇÃO: Adicionado o ID para o roadmap de Front-end
+    { id: "dev-frontend", title: "Front-end", description: "Crie interfaces de usuário interativas e responsivas para a web.", iconName: "code", tags: [{text: 'Front-end', type: 'category'}, {text: 'Iniciante', type: 'level'}] },
     { title: "Back-end", description: "Construa a lógica do servidor, APIs e gerencie bancos de dados.", iconName: "server", tags: [{text: 'Back-end', type: 'category'}, {text: 'Intermediário', type: 'level'}] },
     { title: "DevOps", description: "Automatize a infraestrutura e os processos de desenvolvimento e entrega.", iconName: "bot", tags: [{text: 'Infra', type: 'category'}, {text: 'Avançado', type: 'level'}] },
     { title: "Full-Stack", description: "Domine o desenvolvimento do cliente e do servidor para criar aplicações completas.", iconName: "layers-3", tags: [{text: 'Full-Stack', type: 'category'}, {text: 'Avançado', type: 'level'}] },
@@ -33,7 +33,7 @@ export function ExplorePage() {
   const [activeTab, setActiveTab] = useState('funcoes');
 
   return (
-    <div className="w-full max-w-7xl mx-auto">
+    <div className="w-full max-w-7xl mx-auto p-8">
       <div className="text-center mb-10">
         <h1 className="text-5xl font-bold tracking-tight text-white">Explore as Trilhas de Estudo</h1>
         <p className="mt-4 text-lg text-gray-400">Escolha um caminho testado pela comunidade ou crie sua própria jornada.</p>
