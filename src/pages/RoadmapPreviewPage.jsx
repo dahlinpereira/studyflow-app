@@ -1,75 +1,90 @@
-import React, { useState } from 'react';
+// src/pages/RoadmapPreviewPage.jsx
+import React, { useState, useEffect, Component } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { frontendRoadmap } from '../data/frontendRoadmapData';
 import { TopicInspector } from '../components/TopicInspector';
 import { AccordionItem } from '../components/AccordionItem';
 import { CompactRoadmapCard } from '../components/CompactRoadmapCard';
+import { InteractiveRoadmap } from '../components/InteractiveRoadmap';
 
-// Dados usados como exemplos
-const frontendRoadmapData = [
-  {
-    id: 1,
-    title: 'Fundamentos de HTML',
-    why: 'HTML é o esqueleto de toda página web. Dominá-lo é o primeiro e mais crucial passo para qualquer desenvolvedor front-end.',
-    keyConcepts: ['Estrutura de Documento', 'Tags Semânticas', 'Formulários e Inputs', 'Acessibilidade Básica'],
-    resources: [
-      { label: 'HTML Crash Course for Absolute Beginners', url: '#', isSample: true },
-      { label: 'MDN Web Docs: HTML Basics', url: '#', isSample: false },
-      { label: 'FreeCodeCamp: HTML Full Course', url: '#', isSample: false },
-    ]
-  },
-  {
-    id: 2,
-    title: 'Estilização com CSS',
-    why: 'CSS dá vida e estilo ao esqueleto HTML. É a ferramenta para criar layouts, cores, fontes e animações, definindo a experiência visual do usuário.',
-    keyConcepts: ['Seletores e Especificidade', 'Box Model', 'Flexbox', 'Grid Layout', 'Responsividade'],
-    resources: [
-      { label: 'CSS Crash Course for Absolute Beginners', url: '#', isSample: true },
-      { label: 'A Complete Guide to Flexbox', url: '#', isSample: false },
-      { label: 'MDN Web Docs: CSS First Steps', url: '#', isSample: false },
-    ]
-  },
-  {
-    id: 3,
-    title: 'JavaScript ES6+',
-    why: 'JavaScript adiciona interatividade e lógica às páginas. ES6+ introduz sintaxe moderna que torna o código mais limpo, eficiente e poderoso.',
-    keyConcepts: ['Variáveis (let/const)', 'Arrow Functions', 'Promises e Async/Await', 'Módulos', 'Destructuring'],
-    resources: [
-        { label: 'JavaScript ES6 Crash Course', url: '#', isSample: true },
-        { label: 'MDN: JavaScript Guide', url: '#', isSample: false },
-        { label: 'Eloquent JavaScript, 3rd Edition', url: '#', isSample: false },
-    ]
-  },
-];
+class ErrorBoundary extends Component {
+  state = { hasError: false, error: null };
+
+  static getDerivedStateFromError(error) {
+    return { hasError: true, error };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex flex-col h-screen items-center justify-center bg-gray-900 text-white">
+          <h1 className="text-3xl font-bold">Ocorreu um erro</h1>
+          <p className="text-gray-400 mt-2">Não foi possível carregar o roadmap. Tente novamente mais tarde.</p>
+          <Link to="/" className="mt-6 px-6 py-2 bg-secondary text-gray-900 font-bold rounded-full">
+            Voltar para a Exploração
+          </Link>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 export function RoadmapPreviewPage() {
-  const [selectedTopic, setSelectedTopic] = useState(frontendRoadmapData[0]);
+  const { roadmapId } = useParams();
+  const roadmapData = roadmapId === frontendRoadmap.id ? frontendRoadmap : null;
+
+  const [selectedModule, setSelectedModule] = useState(null);
+
+  useEffect(() => {
+    if (roadmapData && roadmapData.modules.length > 0) {
+      setSelectedModule(roadmapData.modules[0]);
+    }
+  }, [roadmapData]);
+
+  // Função para lidar com a seleção de um módulo ou tópico no mapa
+  const handleModuleSelect = (moduleOrTopic) => {
+    setSelectedModule(moduleOrTopic);
+  };
+
+  if (!roadmapData) {
+    return (
+      <div className="flex flex-col h-screen items-center justify-center bg-gray-900 text-white">
+        <h1 className="text-3xl font-bold">Roadmap não encontrado</h1>
+        <p className="text-gray-400 mt-2">O roadmap que você está procurando não existe.</p>
+        <Link to="/" className="mt-6 px-6 py-2 bg-secondary text-gray-900 font-bold rounded-full">
+          Voltar para a Exploração
+        </Link>
+      </div>
+    );
+  }
+  
+  const inspectorData = selectedModule ? {
+      title: selectedModule.title,
+      why: selectedModule.description,
+      keyConcepts: selectedModule.topics.map(t => t.title),
+      resources: [
+        { label: 'Recurso de Exemplo 1', url: '#', isSample: true },
+        { label: 'Apenas para Assinantes', url: '#', isSample: false }
+      ]
+  } : null;
 
   return (
     <div className="w-full max-w-screen-2xl mx-auto flex flex-col lg:flex-row gap-8 px-8">
-      
       <div className="flex-1 py-8">
-        <h2 className="text-4xl font-bold mb-8 text-white">Roadmap: Desenvolvimento Front-End</h2>
+        <h2 className="text-4xl font-bold mb-8 text-white">Roadmap: {roadmapData.title}</h2>
         
-        <div className="rounded-2xl bg-gray-800/50 border border-gray-700 p-8 flex items-center justify-center mb-12" style={{ minHeight: '70vh' }}>
-          <div className="space-y-4 text-center">
-            {frontendRoadmapData.map((topic) => (
-              <div key={topic.id} className="flex flex-col items-center">
-                <button
-                  onClick={() => setSelectedTopic(topic)}
-                  className={`px-6 py-3 rounded-lg border-2 transition-all duration-300 w-64
-                    ${selectedTopic?.id === topic.id
-                      ? 'bg-secondary text-gray-900 border-secondary shadow-lg shadow-secondary/20'
-                      : 'bg-gray-800 border-gray-700 text-white hover:border-secondary'
-                    }`}
-                >
-                  <span className="font-bold">{topic.title}</span>
-                </button>
-                {topic.id < frontendRoadmapData.length && <div className="w-0.5 h-12 bg-gray-700" />}
-              </div>
-            ))}
-          </div>
+        <div className="mb-12" style={{ height: '70vh' }}>
+          <ErrorBoundary>
+            <InteractiveRoadmap 
+              roadmapData={roadmapData}
+              onModuleSelect={handleModuleSelect}
+              selectedModuleId={selectedModule?.id}
+            />
+          </ErrorBoundary>
         </div>
 
-        {/* Seções de Conteúdo Adicional */}
+        {/* Seções de Conteúdo Adicional (preservadas) */}
         <div className="mb-12">
           <h3 className="text-xl font-bold text-secondary mb-4">Profissões Relacionadas</h3>
           <div className="border-t border-gray-700">
@@ -97,7 +112,7 @@ export function RoadmapPreviewPage() {
 
       <div className="hidden lg:block w-[400px] flex-shrink-0">
         <div className="sticky top-0">
-          <TopicInspector topic={selectedTopic} />
+          <TopicInspector topic={inspectorData} />
         </div>
       </div>
     </div>
